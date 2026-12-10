@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThermoSim — 2D Heat Diffusion Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>ThermoSim <span class="subtitle">2D Heat Diffusion Lab</span></h1>
+    <p class="tagline">Why does a metal spoon heat up faster than a wooden one? Paint a plate, light a heat source, and watch the heat equation answer — live.</p>
+  </div>
+  <div class="badge">Mathematics &amp; Physics · Computational Modeling</div>
+</header>
+
+<main class="layout">
+  <aside class="panel controls">
+    <h2>Controls</h2>
+    <div class="row">
+      <button id="btnPlay" class="primary">▶ Run</button>
+      <button id="btnStep">Step</button>
+      <button id="btnReset">Reset temps</button>
+    </div>
+    <label class="slider">Simulation speed <span id="speedVal">1×</span>
+      <input type="range" id="speed" min="0.25" max="8" step="0.25" value="1">
+    </label>
+
+    <h3>Presets</h3>
+    <div class="row wrap">
+      <button data-preset="junction">Copper | Steel junction</button>
+      <button data-preset="hotspot">Hot spot on aluminium</button>
+      <button data-preset="pocket">Insulated pocket</button>
+      <button data-preset="blank">Blank steel plate</button>
+    </div>
+
+    <h3>Paint tool</h3>
+    <div class="tools" id="tools">
+      <button data-tool="copper">Copper</button>
+      <button data-tool="aluminium">Aluminium</button>
+      <button data-tool="steel" class="active">Steel</button>
+      <button data-tool="glass">Glass</button>
+      <button data-tool="water">Water</button>
+      <button data-tool="insulator">Insulator</button>
+      <button data-tool="hot">🔥 Heat source 100 °C</button>
+      <button data-tool="cold">❄ Cold sink 0 °C</button>
+      <button data-tool="probe">📍 Probe (max 3)</button>
+      <button data-tool="erase">Erase</button>
+    </div>
+    <label class="slider">Brush size <span id="brushVal">3</span>
+      <input type="range" id="brush" min="1" max="8" step="1" value="3">
+    </label>
+    <p class="hint">Paint on the plate. Heat sources and cold sinks hold a fixed temperature (Dirichlet boundary). Plate edges are insulated (zero heat flux).</p>
+  </aside>
+
+  <section class="stage">
+    <div class="canvas-wrap">
+      <canvas id="plate" width="960" height="640"></canvas>
+      <div class="colorbar">
+        <span>0 °C</span><div class="bar"></div><span>100 °C</span>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div><label>Sim time</label><strong id="statTime">0.0 s</strong></div>
+      <div><label>Mean temp</label><strong id="statMean">20.0 °C</strong></div>
+      <div><label>Max temp</label><strong id="statMax">20.0 °C</strong></div>
+      <div><label>Time step dt</label><strong id="statDt">—</strong></div>
+      <div><label>Stability r = α·dt/dx²</label><strong id="statR">—</strong></div>
+      <div><label>Solver steps</label><strong id="statSteps">0</strong></div>
+    </div>
+    <div class="probes">
+      <h3>Probes — temperature over time</h3>
+      <div id="probeReadouts" class="probe-readouts"><em>No probes yet — pick the Probe tool and click the plate.</em></div>
+      <canvas id="chart" width="960" height="180"></canvas>
+    </div>
+  </section>
+</main>
+
+<section class="explain">
+  <h2>How it works — the science</h2>
+  <div class="cols">
+    <div>
+      <h3>The heat equation</h3>
+      <p>Temperature in a solid obeys the diffusion equation <code>∂T/∂t = α ∇²T</code>, where <code>α</code> is the material's <strong>thermal diffusivity</strong> (mm²/s). Copper (α ≈ 111) spreads heat about 500× faster than water (α ≈ 0.14) — ThermoSim solves this equation numerically on a 120 × 80 grid of 2 mm cells.</p>
+    </div>
+    <div>
+      <h3>The numerical method</h3>
+      <p>An explicit <strong>FTCS finite-difference</strong> scheme advances every cell from its four neighbours. At material interfaces the face diffusivity is the average of the two cells, so heat flux stays continuous across a copper–steel junction. Fixed-temperature cells model thermostats; the plate boundary is insulated (zero-flux Neumann condition).</p>
+    </div>
+    <div>
+      <h3>Stability is enforced, not hoped for</h3>
+      <p>Explicit schemes explode unless <code>r = α·dt/dx² ≤ 0.25</code>. ThermoSim reads the largest α on the plate and sets <code>dt</code> automatically with a 10 % safety margin — the live <em>Stability r</em> readout above always stays below 0.25, so the simulation can never blow up.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>ThermoSim · Built for STEM for Tomorrow 2026 · Vanilla HTML/CSS/JavaScript, no libraries · Physics: Fourier heat conduction, explicit FTCS solver</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
