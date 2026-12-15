@@ -1,0 +1,269 @@
+{
+  "testedAt": "2026-12-14T12:43:31.942Z",
+  "url": "file:///home/hatch/workspace/proactivity/thermosim-csv-export/src/index.html",
+  "browser": "/opt/meta-chromium/chrome",
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "Page title is ThermoSim",
+      "passed": true,
+      "details": "ThermoSim — 2D Heat Diffusion Lab"
+    },
+    {
+      "name": "Default preset is the copper|steel junction",
+      "passed": true,
+      "details": "{\"copper\":\"copper\",\"steel\":\"steel\",\"probes\":2,\"time\":0}"
+    },
+    {
+      "name": "Default preset places 2 probes",
+      "passed": true,
+      "details": "{\"copper\":\"copper\",\"steel\":\"steel\",\"probes\":2,\"time\":0}"
+    },
+    {
+      "name": "Stability parameter r <= 0.25",
+      "passed": true,
+      "details": "r=0.225"
+    },
+    {
+      "name": "dt is positive and finite",
+      "passed": true,
+      "details": "dt=0.008108108108108109"
+    },
+    {
+      "name": "Sim time advanced to ~10 s",
+      "passed": true,
+      "details": "time=10.05405405405396"
+    },
+    {
+      "name": "Copper probe warmer than steel probe",
+      "passed": true,
+      "details": "[36.338539123535156,19.96449851989746]"
+    },
+    {
+      "name": "Copper probe has warmed well above ambient",
+      "passed": true,
+      "details": "[36.338539123535156,19.96449851989746]"
+    },
+    {
+      "name": "Steel probe still near ambient after 10 s",
+      "passed": true,
+      "details": "[36.338539123535156,19.96449851989746]"
+    },
+    {
+      "name": "Max temperature never exceeds the 100 C source",
+      "passed": true,
+      "details": "max=100"
+    },
+    {
+      "name": "Copper probe keeps rising, steel probe barely moves",
+      "passed": true,
+      "details": "{\"probes1\":[36.338539123535156,19.96449851989746],\"probes2\":[49.790428161621094,19.471446990966797]}"
+    },
+    {
+      "name": "Run button starts the live loop",
+      "passed": true,
+      "details": "time=5.124324324324371"
+    },
+    {
+      "name": "Pause button freezes sim time",
+      "passed": true,
+      "details": "5.124324324324371 -> 5.124324324324371"
+    },
+    {
+      "name": "Step button advances ~0.5 s",
+      "passed": true,
+      "details": "5.124324324324371 -> 5.627027027027082"
+    },
+    {
+      "name": "Hot spot centre is the 100 C source",
+      "passed": true,
+      "details": "{\"left\":42.7414665222168,\"right\":42.7414665222168,\"up\":42.74171447753906,\"down\":42.74195861816406,\"centre\":100}"
+    },
+    {
+      "name": "Radial spread is symmetric left/right",
+      "passed": true,
+      "details": "{\"left\":42.7414665222168,\"right\":42.7414665222168,\"up\":42.74171447753906,\"down\":42.74195861816406,\"centre\":100}"
+    },
+    {
+      "name": "Radial spread is symmetric up/down",
+      "passed": true,
+      "details": "{\"left\":42.7414665222168,\"right\":42.7414665222168,\"up\":42.74171447753906,\"down\":42.74195861816406,\"centre\":100}"
+    },
+    {
+      "name": "Heat has spread beyond the source disc",
+      "passed": true,
+      "details": "{\"left\":42.7414665222168,\"right\":42.7414665222168,\"up\":42.74171447753906,\"down\":42.74195861816406,\"centre\":100}"
+    },
+    {
+      "name": "Inside the insulated pocket is hot",
+      "passed": true,
+      "details": "{\"inside\":60.879817962646484,\"outsideNear\":63.02809143066406,\"farCorner\":20}"
+    },
+    {
+      "name": "Far corner is still near ambient",
+      "passed": true,
+      "details": "{\"inside\":60.879817962646484,\"outsideNear\":63.02809143066406,\"farCorner\":20}"
+    },
+    {
+      "name": "Paint tool applies insulator",
+      "passed": true,
+      "details": "{\"ins\":\"insulator\",\"cop\":\"copper\"}"
+    },
+    {
+      "name": "Paint tool applies copper",
+      "passed": true,
+      "details": "{\"ins\":\"insulator\",\"cop\":\"copper\"}"
+    },
+    {
+      "name": "Painted heat source is fixed at 100 C",
+      "passed": true,
+      "details": "temp=100"
+    },
+    {
+      "name": "Long-run temperature profile decreases monotonically hot->cold",
+      "passed": true,
+      "details": "[90.11197662353516,68.1558837890625,54.50288009643555,51.53369903564453,20.96657943725586,6.3253889083862305]"
+    },
+    {
+      "name": "Stability still holds after long run",
+      "passed": true,
+      "details": "r=0.225"
+    },
+    {
+      "name": "Explanation covers the heat equation and FTCS",
+      "passed": true,
+      "details": "How it works — the science\nThe heat equation\n\nTemperature in a solid obeys the diffusion equation ∂T/∂t = α ∇²T, where α"
+    },
+    {
+      "name": "CSV export button exists and is enabled with probe data",
+      "passed": true,
+      "details": "{\"btnExists\":true,\"btnEnabled\":true,\"header\":\"time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C\",\"rowCount\":20,\"monotoneTime\":true,\"first\":[0.503,20,20],\"last\":[10.054,36.34,19.96],\"temps\":[36.338539123535156,19.96449851989746],\"sampleCount\":40}"
+    },
+    {
+      "name": "CSV header names time and both probes with position/material",
+      "passed": true,
+      "details": "time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C"
+    },
+    {
+      "name": "CSV has one row per recorded sample time (20)",
+      "passed": true,
+      "details": "{\"btnExists\":true,\"btnEnabled\":true,\"header\":\"time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C\",\"rowCount\":20,\"monotoneTime\":true,\"first\":[0.503,20,20],\"last\":[10.054,36.34,19.96],\"temps\":[36.338539123535156,19.96449851989746],\"sampleCount\":40}"
+    },
+    {
+      "name": "CSV time column strictly increases",
+      "passed": true,
+      "details": "[0.503,20,20] -> [10.054,36.34,19.96]"
+    },
+    {
+      "name": "CSV last row matches live probe temperatures",
+      "passed": true,
+      "details": "{\"btnExists\":true,\"btnEnabled\":true,\"header\":\"time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C\",\"rowCount\":20,\"monotoneTime\":true,\"first\":[0.503,20,20],\"last\":[10.054,36.34,19.96],\"temps\":[36.338539123535156,19.96449851989746],\"sampleCount\":40}"
+    },
+    {
+      "name": "CSV records copper probe warming over the run",
+      "passed": true,
+      "details": "{\"btnExists\":true,\"btnEnabled\":true,\"header\":\"time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C\",\"rowCount\":20,\"monotoneTime\":true,\"first\":[0.503,20,20],\"last\":[10.054,36.34,19.96],\"temps\":[36.338539123535156,19.96449851989746],\"sampleCount\":40}"
+    },
+    {
+      "name": "Export click reports filename and row count",
+      "passed": true,
+      "details": "Exported thermosim-probe-history.csv · 20 rows · 2 probes · t = 0–10.1 s"
+    },
+    {
+      "name": "CSV export disabled with no probe samples",
+      "passed": true,
+      "details": "{\"disabled\":true,\"csv\":null}"
+    }
+  ],
+  "observedStates": {
+    "initState": {
+      "copper": "copper",
+      "steel": "steel",
+      "probes": 2,
+      "time": 0
+    },
+    "s0": {
+      "time": 0,
+      "mean": 20.5,
+      "max": 100,
+      "dt": 0.008108108108108109,
+      "r": 0.225,
+      "steps": 0
+    },
+    "s1": {
+      "time": 10.05405405405396,
+      "mean": 31.587924095988274,
+      "max": 100,
+      "dt": 0.008108108108108109,
+      "r": 0.225,
+      "steps": 1240
+    },
+    "probes1": [
+      36.338539123535156,
+      19.96449851989746
+    ],
+    "probes2": [
+      49.790428161621094,
+      19.471446990966797
+    ],
+    "sym": {
+      "left": 42.7414665222168,
+      "right": 42.7414665222168,
+      "up": 42.74171447753906,
+      "down": 42.74195861816406,
+      "centre": 100
+    },
+    "pocket": {
+      "inside": 60.879817962646484,
+      "outsideNear": 63.02809143066406,
+      "farCorner": 20
+    },
+    "painted": {
+      "ins": "insulator",
+      "cop": "copper"
+    },
+    "profile": [
+      90.11197662353516,
+      68.1558837890625,
+      54.50288009643555,
+      51.53369903564453,
+      20.96657943725586,
+      6.3253889083862305
+    ],
+    "sLong": {
+      "time": 59.83783783784534,
+      "mean": 47.440746241807936,
+      "max": 100,
+      "dt": 0.008108108108108109,
+      "r": 0.225,
+      "steps": 7380
+    },
+    "csvInfo": {
+      "btnExists": true,
+      "btnEnabled": true,
+      "header": "time_s,probe1_x30_y40_copper_C,probe2_x90_y40_steel_C",
+      "rowCount": 20,
+      "monotoneTime": true,
+      "first": [
+        0.503,
+        20,
+        20
+      ],
+      "last": [
+        10.054,
+        36.34,
+        19.96
+      ],
+      "temps": [
+        36.338539123535156,
+        19.96449851989746
+      ],
+      "sampleCount": 40
+    },
+    "exportStatus": "Exported thermosim-probe-history.csv · 20 rows · 2 probes · t = 0–10.1 s",
+    "csvEmpty": {
+      "disabled": true,
+      "csv": null
+    }
+  }
+}
